@@ -21,14 +21,19 @@
 <div class="tag" style="margin-top:10px">each reply</div>
 <div class="json-block">{<span class="err">&quot;ok&quot;:false</span>,&quot;error&quot;:&quot;&lt;message&gt;&quot;}</div>
 <div class="tag">no bridge (game closed, plugin off)</div>
-<div style="font-size:12.5px">the app's <code>Bridge.Ask</code> returns <code>null</code> after its 2 s connect wait</div></div></div>
+<div style="font-size:12.5px">the app's <code>Bridge.Ask</code> returns <code>null</code> once its connect wait runs out (2 s by default; 500 ms for the status poll)</div></div></div>
       <div class="arrow">&rarr;<br>&larr;</div>
       <div class="lane plugin"><div class="lane-title">FF14 Mod Manager Bridge (framework thread)</div><div class="lane-body"><ol>
-<li>one server instance; next one opens after each reply</li>
+<li>one server instance, one client at a time</li>
 <li>a client that connects but sends nothing for 1 s is dropped</li>
 <li>a handler that throws answers <code>{ok:false, error}</code>; the pipe keeps serving</li>
 <li>pipe faults go to the Dalamud log and the loop retries after 250 ms</li>
 </ol>
+<div class="tag" style="margin-top:10px">after each reply</div>
+<table class="errtable lifecycle">
+<tr><td>Windows (the game)</td><td>the instance is disposed and a new one opens</td></tr>
+<tr><td>Unix (CI test run)</td><td><code>Disconnect()</code>; the same listener stays open, so a client queued behind is served next</td></tr>
+</table>
 <div class="xllog">log.Warning(e, "FF14 Mod Manager bridge: pipe error")</div></div></div>
     </div>
     <div class="note">No window, no settings, no slash command: this pipe is the plugin's whole surface.</div>

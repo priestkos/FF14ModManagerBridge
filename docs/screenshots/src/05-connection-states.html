@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Mock-up: Connection states — what the app shows from each reply</title>
+    <link rel="stylesheet" href="common.css" />
+  </head>
+  <body>
+    <div class="game-backdrop"></div>
+    <div class="mockup-banner">Mock-up</div>
+    <div class="scene-label">Connection states: the app's lines for each bridge reply</div>
+    <div class="pipe-head"><h1>Connection states</h1><p>The app asks <code>status</code> every 5 s and turns each reply into its <code>In game:</code> line</p></div>
+    <div class="lanes">
+      <div class="lane"><div class="lane-title">App bridge line &larr; <code>status</code> reply</div><div class="lane-body"><div class="tag">status poll (500 ms connect wait)</div>
+<table class="errtable applines">
+<tr><td>no pipe: game closed or plugin off (<code>null</code>)</td><td class="r">In-game bridge: not connected</td></tr>
+<tr><td>title screen: <code>{"ok":true}</code></td><td class="r">In game: not logged in · on you: ?</td></tr>
+<tr><td>logged in</td><td class="r">In game: Wol Adventurer @ Sample World · on you: Default</td></tr>
+</table>
+<div class="tag" style="margin-top:10px">screenshot capture (800 ms connect wait)</div>
+<div style="font-size:12.5px">character, world, collection and the last applied design are saved with the shot; empty when there is no bridge</div></div></div>
+      <div class="arrow">&rarr;<br>&larr;</div>
+      <div class="lane plugin"><div class="lane-title">App status bar &larr; action reply (2 s connect wait)</div><div class="lane-body">
+<table class="errtable applines">
+<tr><td>no pipe (<code>null</code>)</td><td class="r">In-game bridge not connected: start the game and enable the FF14 Mod Manager Bridge plugin.</td></tr>
+<tr><td><code>{"ok":false,"error":…}</code></td><td class="r">In game: not logged in</td></tr>
+<tr><td><code>applyDesign</code> &rarr; <code>{ok}</code></td><td class="r">Applied “Sample Design” to your character.</td></tr>
+<tr><td><code>setMod</code> &rarr; <code>{ok}</code></td><td class="r">Enabled “Sample Hair Mod” in collection “Default”.</td></tr>
+</table></div></div>
+    </div>
+    <div class="note">These lines are drawn by the FF14 Mod Manager app; the plugin only sends the replies. Sample names are placeholders.</div>
+  </body>
+</html>
