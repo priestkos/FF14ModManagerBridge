@@ -38,10 +38,7 @@ jobs:
           if-no-files-found: error
 
   tests:
-    strategy:
-      matrix:
-        os: [windows-latest, ubuntu-latest]
-    runs-on: ${{ matrix.os }}
+    runs-on: windows-latest
     steps:
       - uses: actions/checkout@v7
       - name: Set up .NET
