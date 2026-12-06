@@ -59,8 +59,8 @@ When the game is closed or the plugin is off, the app sees "no bridge" and carri
 
 It opens a named pipe, `FF14ModManager.Bridge`, with `PipeOptions.CurrentUserOnly`, so only your own Windows user can
 connect, and the app only trusts a server owned by that user. The app sends one JSON line and gets one back; then the
-connection ends. On Windows (the game) the pipe instance is disposed after each reply and a new one opens; on Unix (the
-CI test run) the listener is kept and only disconnected, so a client queued behind the current one is served next.
+connection ends. On Windows (the game) the pipe instance is disposed after each reply and a new one opens; on Unix the
+listener is kept and only disconnected, so a client queued behind the current one is served next.
 
 | Request | Does | Reply |
 | --- | --- | --- |
@@ -104,7 +104,7 @@ dotnet build FF14ModManagerBridge/FF14ModManagerBridge.csproj -c Debug     # bin
 dotnet build FF14ModManagerBridge/FF14ModManagerBridge.csproj -c Release   # bin/Release/FF14ModManagerBridge/latest.zip
 ```
 
-CI builds the plugin and runs the pipe-protocol tests on Windows and Linux on every push. Pushes to `main` that
+CI builds the plugin and runs the pipe-protocol tests on Windows on every push. Pushes to `main` that
 change the plugin (not docs-only paths) run the tests again and cut a GitHub release; the version is the next
 four-part number above the latest release tag, or the csproj version when higher.
 
@@ -132,12 +132,12 @@ so it never collides with a running plugin:
 
 ```
 dotnet run --project FF14ModManagerBridge.Tests/FF14ModManagerBridge.Tests.csproj -c Release
-# ALL PASS (12 checks on Windows; 14 on Linux)
+# ALL PASS (12 checks)
 ```
 
 Covers the round trip; a handler exception becoming `{ok:false, error}`; malformed JSON, a JSON array and `null`
 rejected; the server surviving an error, a silent hang-up and a client that never writes; `null` from the client for a
-non-object or broken reply, and quickly when no server runs. On Linux two more checks confirm a client queued behind an open request is answered. The exit code is the
+non-object or broken reply, and quickly when no server runs. The exit code is the
 number of failed checks.
 
 ## Limits
